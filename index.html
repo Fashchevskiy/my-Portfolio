@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фащевський Олександр Сергійович — Портфоліо</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-3: #2dd4bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Фонове світіння */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.15), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(45, 212, 191, 0.1), transparent 45%);
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Навігація */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero секція */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-3);
+      box-shadow: 0 0 10px var(--accent-3);
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .typed-role {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 1.8em;
+      margin-bottom: 18px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent);
+      margin-left: 3px;
+      vertical-align: -2px;
+      animation: cursorBlink 0.85s infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06101f;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(30, 41, 59, 0.95);
+    }
+
+    /* Анімована рамка для фото портфоліо */
+    .photo-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .frame-wrapper {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    /* Обертове градієнтне кільце */
+    .frame-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 36px;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        var(--accent),
+        var(--accent-2),
+        var(--accent-3),
+        var(--accent)
+      );
+      animation: spinRing 6s linear infinite;
+      filter: blur(1px);
+      z-index: 1;
+    }
+
+    .frame-glow {
+      position: absolute;
+      inset: -14px;
+      border-radius: 42px;
+      background: conic-gradient(
+        from var(--angle, 0deg),
+        rgba(56, 189, 248, 0.45),
+        rgba(129, 140, 248, 0.45),
+        rgba(45, 212, 191, 0.45),
+        rgba(56, 189, 248, 0.45)
+      );
+      filter: blur(22px);
+      opacity: 0.7;
+      animation: spinRing 6s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Орбітальні частинки навколо фото */
+    .orbit-layer {
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .orbit-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .photo-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 3px solid #090e1a;
+      display: grid;
+      place-items: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .frame-wrapper:hover .photo-card img {
+      transform: scale(1.05);
+    }
+
+    /* Плейсхолдер, якщо фото ще не поклали в папку */
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      gap: 8px;
+    }
+
+    .photo-fallback code {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .photo-card.is-missing img {
+      display: none;
+    }
+
+    .photo-card.is-missing .photo-fallback {
+      display: flex;
+    }
+
+    /* Режими анімації рамки через JS */
+    .frame-wrapper.mode-pulse .frame-ring {
+      animation: pulseRing 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.045); filter: brightness(1.35); }
+    }
+
+    .frame-wrapper.mode-cyber .frame-ring,
+    .frame-wrapper.mode-cyber .frame-glow {
+      border-radius: 18px;
+      animation: spinRing 3.5s linear infinite;
+    }
+
+    .frame-wrapper.mode-cyber .photo-card {
+      border-radius: 14px;
+    }
+
+    .anim-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .anim-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .anim-btn.active,
+    .anim-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Секції */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 26px;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      box-shadow: 0 14px 28px rgba(2, 6, 23, 0.55);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Фільтр навичок */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #06101f;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .skill-item.hidden {
+      display: none;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .skill-tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.16);
+      color: #c7d2fe;
+    }
+
+    .progress {
+      height: 7px;
+      background: rgba(148, 163, 184, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-3));
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Поява при скролі */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 42px;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Олександр<span>.</span>dev</a>
+      <ul class="nav-links">
+        <li><a href="#about">Про мене</a></li>
+        <li><a href="#skills">Навички</a></li>
+        <li><a href="#education">Освіта</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Головний блок -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          Державний університет інформаційно-комунікаційних технологій
+        </div>
+        <h1>Фащевський Олександр Сергійович</h1>
+        <div class="typed-role">
+          <span id="typedText"></span><span class="cursor"></span>
+        </div>
+        <p>
+          Студент Державного університету інформаційно-комунікаційних технологій.
+          Активно вивчаю <strong>Java</strong> та <strong>бази даних</strong>, а базу
+          веброзробки заклав ще під час проходження курсів на <strong>freeCodeCamp</strong>.
+        </p>
+        <div class="btn-group">
+          <a href="#skills" class="btn btn-primary">Мої навички</a>
+          <a href="#about" class="btn btn-secondary">Детальніше про мене</a>
+        </div>
+      </div>
+
+      <!-- Фото з анімованою рамкою -->
+      <div class="photo-showcase">
+        <div class="frame-wrapper" id="photoFrame">
+          <div class="frame-glow"></div>
+          <div class="frame-ring"></div>
+
+          <div class="orbit-layer" id="orbitLayer">
+            <span class="orbit-dot"></span>
+            <span class="orbit-dot"></span>
+            <span class="orbit-dot"></span>
+          </div>
+
+          <div class="photo-card" id="photoCard">
+            <!-- Покладіть своє фото у папку images/ з назвою photo.jpg -->
+            <img
+              id="portfolioPhoto"
+              src="images/photo.jpg"
+              alt="Фащевський Олександр Сергійович"
+            />
+            <div class="photo-fallback">
+              <strong>Фото не знайдено</strong>
+              <span>Створіть папку <code>images</code> та додайте файл <code>photo.jpg</code></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Перемикач JS-анімацій рамки -->
+        <div class="anim-switcher" aria-label="Вибір анімації рамки">
+          <button class="anim-btn active" data-mode="orbit">Орбіта</button>
+          <button class="anim-btn" data-mode="pulse">Пульс</button>
+          <button class="anim-btn" data-mode="cyber">Кібер-рамка</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Про мене -->
+    <section id="about" class="reveal">
+      <h2 class="section-title">Про мене</h2>
+      <p class="section-subtitle">Що формує мій інженерний та розробницький шлях</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Java та ООП</h3>
+          <p>
+            Поглиблюю знання мови Java, принципів об'єктно-орієнтованого програмування,
+            колекцій, багатопотоковості та побудови надійної серверної логіки.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Бази даних</h3>
+          <p>
+            Вивчаю проєктування схем даних, нормалізацію, написання SQL-запитів,
+            індекси та ефективну роботу з реляційними й іншими СУБД.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Frontend & freeCodeCamp</h3>
+          <p>
+            Раніше вивчав фронтенд на платформі freeCodeCamp — розумію верстку,
+            сучасний CSS, логіку JavaScript та створення зручних інтерфейсів.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Навички -->
+    <section id="skills" class="reveal">
+      <h2 class="section-title">Навички та стек</h2>
+      <p class="section-subtitle">Фільтруйте напрями, які вас цікавлять</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Усі</button>
+        <button class="filter-btn" data-filter="java">Java & Backend</button>
+        <button class="filter-btn" data-filter="db">Бази даних</button>
+        <button class="filter-btn" data-filter="frontend">Frontend (freeCodeCamp)</button>
+      </div>
+
+      <div class="skills-grid" id="skillsGrid">
+        <div class="skill-item" data-category="java" data-level="78">
+          <div class="skill-top">
+            <span>Java Core & OOP</span>
+            <span class="skill-tag">Java</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+
+        <div class="skill-item" data-category="db" data-level="75">
+          <div class="skill-top">
+            <span>SQL & Проєктування БД</span>
+            <span class="skill-tag">БД</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+
+        <div class="skill-item" data-category="frontend" data-level="82">
+          <div class="skill-top">
+            <span>HTML5 & CSS3</span>
+            <span class="skill-tag">Frontend</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+
+        <div class="skill-item" data-category="frontend" data-level="76">
+          <div class="skill-top">
+            <span>JavaScript</span>
+            <span class="skill-tag">Frontend</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+
+        <div class="skill-item" data-category="java" data-level="70">
+          <div class="skill-top">
+            <span>Алгоритми та структури даних</span>
+            <span class="skill-tag">Java</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+
+        <div class="skill-item" data-category="db" data-level="68">
+          <div class="skill-top">
+            <span>Нормалізація та індекси</span>
+            <span class="skill-tag">БД</span>
+          </div>
+          <div class="progress"><div class="progress-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Освіта -->
+    <section id="education" class="reveal">
+      <h2 class="section-title">Освіта та навчання</h2>
+      <p class="section-subtitle">Університетська підготовка та самоосвіта</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>ДУІКТ</h3>
+          <p>
+            Навчаюсь у Державному університеті інформаційно-комунікаційних технологій,
+            розвиваючи фундаментальні знання в ІТ.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Практика на Java та БД</h3>
+          <p>
+            Поєдную теоретичну підготовку з практикою роботи над логікою програм
+            та структурами зберігання даних.
+          </p>
+        </div>
+        <div class="card">
+          <h3>freeCodeCamp</h3>
+          <p>
+            Пройдений досвід вивчення фронтенду допоміг краще зрозуміти клієнтську
+            частину та візуальну подачу проєктів.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Фащевський Олександр Сергійович • Портфоліо
+    </div>
+  </footer>
+
+  <script>
+    // 1. Перевірка наявності фото в папці images/photo.jpg
+    const photoImg = document.getElementById("portfolioPhoto");
+    const photoCard = document.getElementById("photoCard");
+
+    photoImg.addEventListener("error", () => {
+      photoCard.classList.add("is-missing");
+    });
+
+    photoImg.addEventListener("load", () => {
+      photoCard.classList.remove("is-missing");
+    });
+
+    // 2. Анімація друку ролей
+    const roles = [
+      "Студент ДУІКТ",
+      "Вивчаю Java та Бази даних",
+      "Фронтенд-база з freeCodeCamp"
+    ];
+    const typedEl = document.getElementById("typedText");
+    let roleIdx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function typeLoop() {
+      const current = roles[roleIdx];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 1500);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(typeLoop, deleting ? 45 : 85);
+    }
+    typeLoop();
+
+    // 3. Орбітальні частинки навколо фото + 3D нахил при наведенні миші
+    const frame = document.getElementById("photoFrame");
+    const orbitDots = document.querySelectorAll(".orbit-dot");
+    let orbitAngle = 0;
+
+    function animateOrbit() {
+      orbitAngle += 0.015;
+      orbitDots.forEach((dot, i) => {
+        const angle = orbitAngle + (i * Math.PI * 2) / orbitDots.length;
+        const radiusX = 162;
+        const radiusY = 162;
+        const x = Math.cos(angle) * radiusX;
+        const y = Math.sin(angle) * radiusY;
+        dot.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      requestAnimationFrame(animateOrbit);
+    }
+    animateOrbit();
+
+    frame.addEventListener("mousemove", (e) => {
+      const rect = frame.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotateY = x * 18;
+      const rotateX = -y * 18;
+      frame.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
+
+    frame.addEventListener("mouseleave", () => {
+      frame.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)";
+    });
+
+    // Перемикач стилів анімації рамки
+    const animButtons = document.querySelectorAll(".anim-btn");
+    animButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        animButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        frame.classList.remove("mode-orbit", "mode-pulse", "mode-cyber");
+        const mode = btn.dataset.mode;
+        if (mode !== "orbit") {
+          frame.classList.add(`mode-${mode}`);
+        }
+      });
+    });
+
+    // 4. Фільтрація навичок
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const skillItems = document.querySelectorAll(".skill-item");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+        skillItems.forEach((item) => {
+          const match = filter === "all" || item.dataset.category === filter;
+          item.classList.toggle("hidden", !match);
+        });
+      });
+    });
+
+    // 5. Плавна поява блоків і заповнення шкал навичок при прокручуванні
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+
+            if (entry.target.id === "skills") {
+              skillItems.forEach((item) => {
+                const bar = item.querySelector(".progress-bar");
+                const level = item.dataset.level || 70;
+                bar.style.width = `${level}%`;
+              });
+            }
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
